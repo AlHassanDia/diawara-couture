@@ -114,8 +114,14 @@
     metre: '<path d="M3 15 15 3l6 6L9 21z"/><path d="M7 11l2 2M10 8l2 2M13 5l2 2"/>',
     carte: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
     echange: '<path d="M4 8h13l-3-3M20 16H7l3 3"/>',
-    loupe: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>'
+    loupe: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+    tel: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>'
   };
+  var MARQUES = {
+    facebook: '<path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.4V21z"/>',
+    tiktok: '<path d="M16.2 3c.3 2.2 1.7 3.7 3.8 4v3.1c-1.4 0-2.8-.4-3.9-1.2v6.3a5.9 5.9 0 1 1-5.9-5.9h.6v3.2h-.6a2.7 2.7 0 1 0 2.7 2.7V3z"/>'
+  };
+  function marque(n) { return '<svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + MARQUES[n] + "</svg>"; }
   function ico(n, cls) { return '<svg class="' + (cls || "ico") + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICO[n] + "</svg>"; }
   function ouvrir(url) { var a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove(); }
   function waLien(texte) { return "https://wa.me/" + C.whatsapp + (texte ? "?text=" + encodeURIComponent(texte) : ""); }
@@ -152,8 +158,8 @@
     pied.innerHTML = '<div class="wrap"><div><img class="logo-pied" src="img/logo.jpg" alt="Logo Diawara Couture">' +
       "<p>Tenues cousues par notre atelier d'Abobo. Commande simple sur WhatsApp.</p><p>" + esc(C.adresse) + "</p></div>" +
       '<div><h2>Catégories</h2><ul>' + catsLiens + "</ul></div>" +
-      '<div><h2>La boutique</h2><ul><li><a href="boutique.html">Tous les modèles</a></li><li><a href="a-propos.html">À propos</a></li><li><a href="conditions.html">Livraison, paiement et retours</a></li><li><a href="contact.html">Contact</a></li></ul></div>' +
-      '<div><h2>Nous suivre</h2><ul><li><a href="' + esc(waLien()) + '" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="' + esc(C.facebook) + '" target="_blank" rel="noopener">Facebook</a></li><li><a href="' + esc(C.tiktok) + '" target="_blank" rel="noopener">TikTok</a></li></ul></div></div>' +
+      '<div><h2>La boutique</h2><ul class="liens-ico"><li><a href="boutique.html">' + ico("cats") + 'Tous les modèles</a></li><li><a href="a-propos.html">' + ico("info") + 'À propos</a></li><li><a href="conditions.html">' + ico("camion") + 'Livraison, paiement et retours</a></li><li><a href="contact.html">' + ico("tel") + "Contact</a></li></ul></div>" +
+      '<div><h2>Nous suivre</h2><ul class="liens-ico"><li><a href="' + esc(waLien()) + '" target="_blank" rel="noopener">' + ico("wa") + 'WhatsApp</a></li><li><a href="' + esc(C.facebook) + '" target="_blank" rel="noopener">' + marque("facebook") + 'Facebook</a></li><li><a href="' + esc(C.tiktok) + '" target="_blank" rel="noopener">' + marque("tiktok") + "TikTok</a></li></ul></div></div>" +
       '<div class="bas-pied">© ' + new Date().getFullYear() + " Diawara Couture, Abidjan</div>";
     document.body.appendChild(pied);
 
@@ -400,7 +406,7 @@
 
   /* ---------- Démarrage ---------- */
   var main = $("#contenu");
-  if (main && !main.innerHTML.trim()) main.innerHTML = '<p class="chargement">Chargement des modèles…</p>';
+  if (main && !main.innerHTML.trim()) main.innerHTML = '<div class="chargeur" role="status"><div class="chargeur-rond"><span class="chargeur-anneau"></span><img src="img/logo.jpg" alt="" width="72" height="72"></div><span class="sr-only">Chargement de la boutique</span></div>';
   charger().then(function () {
     cadre();
     ({ accueil: pageAccueil, boutique: pageBoutique, categorie: pageCategorie, produit: pageProduit, panier: pagePanier }[PAGE] || pageTexte)();
