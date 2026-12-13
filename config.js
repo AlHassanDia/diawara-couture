@@ -13,6 +13,7 @@ window.DC_CONFIG = {
   facebook: "https://www.facebook.com/share/1AHcpJXdLz/",
   tiktok: "https://www.tiktok.com/@diawara.couture",
 
+  mapsLien: "https://maps.app.goo.gl/VnBDw8tmiHX3K3kK8",
   adresse: "19 Rue la Bergerie, Abobo, Abidjan, Côte d'Ivoire",
 
   // Identifiant du Google Sheet (le long code dans l'adresse du Sheet,
