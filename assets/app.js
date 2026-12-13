@@ -107,7 +107,10 @@
   var ICO = {
     accueil: '<path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
     cats: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
-    panier: '<path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/>',
+    panier: '<path d="M2 3h2.6l2.6 11.3a1.2 1.2 0 0 0 1.2.9h9.3a1.2 1.2 0 0 0 1.2-.9L21 7H5.4"/><circle cx="9.5" cy="19.5" r="1.6"/><circle cx="17.5" cy="19.5" r="1.6"/>',
+    boutique: '<path d="M3.5 9.5 5 4h14l1.5 5.5a2.6 2.6 0 0 1-5 .8 2.6 2.6 0 0 1-5 0 2.6 2.6 0 0 1-5-.8"/><path d="M5 11v9h14v-9"/><path d="M10 20v-5h4v5"/>',
+    lieu: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+    horloge: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
     wa: '<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/>',
     camion: '<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>',
@@ -138,7 +141,7 @@
       '<form class="recherche" action="boutique.html" role="search"><label class="sr-only" for="q">Rechercher un modèle</label>' +
       '<input id="q" name="q" type="search" placeholder="Tunique, chemise pagne, pantalon…" value="' + esc(param("q")) + '" autocomplete="off">' +
       '<button type="submit" aria-label="Rechercher">' + ico("loupe") + "</button></form>" +
-      '<nav class="entete-liens" aria-label="Menu principal"><a href="boutique.html"' + cur("boutique") + '>Boutique</a><a href="a-propos.html"' + cur("apropos") + '>À propos</a><a href="contact.html"' + cur("contact") + '>Contact</a>' +
+      '<nav class="entete-liens" aria-label="Menu principal"><a href="boutique.html"' + cur("boutique") + ">" + ico("boutique") + 'Boutique</a><a href="a-propos.html"' + cur("apropos") + ">" + ico("info") + 'À propos</a><a href="contact.html"' + cur("contact") + ">" + ico("tel") + "Contact</a>" +
       '<a class="btn-panier" href="panier.html"' + cur("panier") + ">" + ico("panier") + 'Panier <span class="pastille" data-vide="1">0</span></a></nav>' +
       "</div></header>";
     var haut = document.createElement("div"); haut.innerHTML = h;
@@ -147,7 +150,7 @@
     var bas = document.createElement("nav");
     bas.className = "barre-bas"; bas.setAttribute("aria-label", "Navigation");
     bas.innerHTML = '<a href="index.html"' + cur("accueil") + ">" + ico("accueil") + "Accueil</a>" +
-      '<a href="boutique.html"' + (PAGE === "boutique" || PAGE === "categorie" ? ' aria-current="page"' : "") + ">" + ico("cats") + "Boutique</a>" +
+      '<a href="boutique.html"' + (PAGE === "boutique" || PAGE === "categorie" ? ' aria-current="page"' : "") + ">" + ico("boutique") + "Boutique</a>" +
       '<a href="panier.html"' + cur("panier") + ">" + ico("panier") + 'Panier<span class="pastille" data-vide="1">0</span></a>' +
       '<a href="a-propos.html"' + cur("apropos") + ">" + ico("info") + "À propos</a>" +
       '<a class="wa" href="' + waLien("Bonjour Diawara Couture, ") + '" target="_blank" rel="noopener">' + ico("wa") + "WhatsApp</a>";
@@ -156,7 +159,7 @@
     var catsLiens = DATA.categories.map(function (c) { return '<li><a href="categorie.html?c=' + encodeURIComponent(c.slug) + '">' + esc(c.nom) + "</a></li>"; }).join("");
     var pied = document.createElement("footer"); pied.className = "pied";
     pied.innerHTML = '<div class="wrap"><div><img class="logo-pied" src="img/logo.jpg" alt="Logo Diawara Couture">' +
-      "<p>Tenues cousues par notre atelier d'Abobo. Commande simple sur WhatsApp.</p><p>" + esc(C.adresse) + "</p></div>" +
+      "<p>Tenues cousues par notre atelier d'Abobo. Commande simple sur WhatsApp.</p><p class=\"adresse-pied\">" + ico("lieu") + esc(C.adresse) + "</p></div>" +
       '<div><h2>Catégories</h2><ul>' + catsLiens + "</ul></div>" +
       '<div><h2>La boutique</h2><ul class="liens-ico"><li><a href="boutique.html">' + ico("cats") + 'Tous les modèles</a></li><li><a href="a-propos.html">' + ico("info") + 'À propos</a></li><li><a href="conditions.html">' + ico("camion") + 'Livraison, paiement et retours</a></li><li><a href="contact.html">' + ico("tel") + "Contact</a></li></ul></div>" +
       '<div><h2>Nous suivre</h2><ul class="liens-ico"><li><a href="' + esc(waLien()) + '" target="_blank" rel="noopener">' + ico("wa") + 'WhatsApp</a></li><li><a href="' + esc(C.facebook) + '" target="_blank" rel="noopener">' + marque("facebook") + 'Facebook</a></li><li><a href="' + esc(C.tiktok) + '" target="_blank" rel="noopener">' + marque("tiktok") + "TikTok</a></li></ul></div></div>" +
@@ -393,6 +396,7 @@
 
   /* ---------- Pages de texte : remplir les liens ---------- */
   function pageTexte() {
+    $$("[data-ico]").forEach(function (e) { var n = e.getAttribute("data-ico"); e.innerHTML = MARQUES[n] ? marque(n) : ico(n); });
     $$("[data-wa]").forEach(function (a) { a.href = waLien(a.getAttribute("data-wa")); a.target = "_blank"; a.rel = "noopener"; });
     $$("[data-fb]").forEach(function (a) { a.href = C.facebook; });
     $$("[data-tt]").forEach(function (a) { a.href = C.tiktok; });
